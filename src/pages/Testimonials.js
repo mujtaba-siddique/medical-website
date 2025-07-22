@@ -1,309 +1,6 @@
-// import React, { useEffect } from 'react';
-// import { Box, Typography, Grid, useTheme } from '@mui/material';
-// import StarIcon from '@mui/icons-material/Star';
-// import StarBorderIcon from '@mui/icons-material/StarBorder';
-// import AOS from 'aos';
-// import 'aos/dist/aos.css';
-// import img1 from "../Imag/Testimonials/img1.png";
-// import img2 from "../Imag/Testimonials/img2.png";
-// import img3 from "../Imag/Testimonials/img3.png";
-// import img4 from "../Imag/Testimonials/img4.png";
-
-// // Testimonials Data
-// const testimonialsData = [
-//   {
-//     img: img1,
-//     name: "Dr. Sarah Johnson",
-//     role: "Chief of Cardiology",
-//     text: "Revolutionized our patient care system. Reduced diagnosis time by 40% with their advanced medical analytics.",
-//     rating: 5,
-//   },
-//   {
-//     img: img2,
-//     name: "Dr. Michael Chen",
-//     role: "Surgical Director",
-//     text: "Their telemedicine platform enabled us to reach 50% more patients in rural areas. Truly life-changing technology.",
-//     rating: 4.8,
-//   },
-//   {
-//     img: img3,
-//     name: "Emma Williams",
-//     role: "Hospital Administrator",
-//     text: "Streamlined our entire hospital management system. Efficiency improved by 65% across all departments.",
-//     rating: 4.7,
-//   },
-//   {
-//     img: img4,
-//     name: "Dr. David Martinez",
-//     role: "Neurology Department Head",
-//     text: "Precision medicine tools helped us achieve 30% better treatment outcomes. Essential for modern healthcare.",
-//     rating: 5,
-//   },
-//   {
-//     img: img2,
-//     name: "Dr. Lisa Patel",
-//     role: "Emergency Medicine Chief",
-//     text: "Real-time patient monitoring system reduced ER wait times by 55%. Incredible impact on critical care.",
-//     rating: 4.9,
-//   },
-// ];
-
-// // Star Rating Component
-// const StarRating = ({ rating }) => {
-//   const theme = useTheme();
-//   return (
-//     <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
-//       {[...Array(5)].map((_, index) => (
-//         <Box
-//           key={index}
-//           sx={{
-//             transition: 'all 0.3s ease',
-//             transform: 'scale(1)',
-//             '&:hover': {
-//               transform: 'scale(1.2)',
-//             },
-//           }}
-//         >
-//           {index < rating ? (
-//             <StarIcon
-//               sx={{
-//                 fontSize: '1.6rem',
-//                 color:
-//                   rating >= index + 1
-//                     ? theme.palette.warning.main
-//                     : theme.palette.divider,
-//                 transition: 'color 0.3s ease',
-//               }}
-//             />
-//           ) : (
-//             <StarBorderIcon
-//               sx={{
-//                 fontSize: '1.6rem',
-//                 color: theme.palette.divider,
-//                 transition: 'color 0.3s ease',
-//               }}
-//             />
-//           )}
-//         </Box>
-//       ))}
-//     </Box>
-//   );
-// };
-
-// // Testimonials Component
-// const Testimonials = () => {
-//   const theme = useTheme();
-
-//   useEffect(() => {
-//     AOS.init({
-//       duration: 1000,
-//       once: false,
-//       easing: 'ease-in-out',
-//     });
-//   }, []);
-
-//   return (
-//     <Box
-//       id="testimonials"
-//       sx={{
-//         padding: { xs: 4, md: 8 },
-//         backgroundColor: '#EEEEEE', // Updated background color
-//         position: 'relative',
-//         overflow: 'hidden',
-//       }}
-//     >
-//       {/* Title */}
-//       <Typography
-//         variant="h2"
-//         data-aos="fade-up"
-//         sx={{
-//           textAlign: 'center',
-//           mb: 2,
-//           fontWeight: 800,
-//           color: theme.palette.primary.dark,
-//           fontSize: { xs: '2rem', md: '2.5rem' },
-//           letterSpacing: '-0.5px',
-//           textShadow: '2px 2px 4px rgba(0,0,0,0.1)',
-//         }}
-//       >
-//         Healthcare Excellence Stories
-//       </Typography>
-
-//       {/* Description */}
-//       <Typography
-//         variant="body1"
-//         data-aos="fade-up"
-//         data-aos-delay="100"
-//         sx={{
-//           textAlign: 'center',
-//           mb: 6,
-//           color: theme.palette.text.secondary,
-//           fontSize: { xs: '1rem', md: '1.1rem' },
-//           maxWidth: 600,
-//           mx: 'auto',
-//           lineHeight: 1.7,
-//         }}
-//       >
-//         Trusted by leading medical professionals and healthcare institutions worldwide
-//       </Typography>
-
-//       {/* Testimonials Grid */}
-//       <Grid container spacing={4} justifyContent="center">
-//         {testimonialsData.map((testimonial, index) => (
-//           <Grid
-//             item
-//             xs={12}
-//             sm={6}
-//             md={4}
-//             lg={4}
-//             key={index}
-//             data-aos="fade-right"
-//             data-aos-delay={index * 150}
-//             sx={{
-//               display: 'flex',
-//               justifyContent: 'center',
-//             }}
-//           >
-//             {/* Testimonial Card */}
-//             <Box
-//               sx={{
-//                 width: 300,
-//                 height: 300,
-//                 backgroundColor: 'white',
-//                 borderRadius: 4,
-//                 padding: 3,
-//                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-//                 transform: 'translateX(0)',
-//                 position: 'relative',
-//                 overflow: 'hidden',
-//                 cursor: 'pointer',
-//                 boxShadow: theme.shadows[4],
-//                 '&:hover': {
-//                   transform: 'translateX(-10px)',
-//                   boxShadow: theme.shadows[10],
-//                   '& .quoteIcon': {
-//                     opacity: 1,
-//                     transform: 'translate(0, 0)',
-//                   },
-//                 },
-//                 '&::before': {
-//                   content: '""',
-//                   position: 'absolute',
-//                   top: 0,
-//                   left: 0,
-//                   right: 0,
-//                   height: 4,
-//                   background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-//                 },
-//               }}
-//             >
-//               {/* Quote Icon */}
-//               <Box
-//                 className="quoteIcon"
-//                 sx={{
-//                   position: 'absolute',
-//                   top: 16,
-//                   right: 16,
-//                   opacity: 0,
-//                   transform: 'translate(20px, -20px)',
-//                   transition: 'all 0.4s ease',
-//                   color: theme.palette.primary.light,
-//                   fontSize: '3rem',
-//                   lineHeight: 1,
-//                 }}
-//               >
-//                 ❞
-//               </Box>
-
-//               {/* Image */}
-//               <Box
-//                 sx={{
-//                   width: 80,
-//                   height: 80,
-//                   borderRadius: '50%',
-//                   overflow: 'hidden',
-//                   margin: '0 auto 16px',
-//                   border: `3px solid ${theme.palette.primary.light}`,
-//                   transition: 'transform 0.3s ease',
-//                   '&:hover': {
-//                     transform: 'scale(1.1)',
-//                   },
-//                 }}
-//               >
-//                 <img
-//                   src={testimonial.img}
-//                   alt={testimonial.name}
-//                   style={{
-//                     width: '100%',
-//                     height: '100%',
-//                     objectFit: 'cover',
-//                     filter: 'grayscale(20%)',
-//                   }}
-//                 />
-//               </Box>
-
-//               {/* Star Rating */}
-//               <StarRating rating={testimonial.rating} />
-
-//               {/* Name */}
-//               <Typography
-//                 variant="h6"
-//                 sx={{
-//                   textAlign: 'center',
-//                   mb: 1,
-//                   fontWeight: 700,
-//                   color: theme.palette.primary.dark,
-//                   fontSize: '1.1rem',
-//                 }}
-//               >
-//                 {testimonial.name}
-//               </Typography>
-
-//               {/* Role */}
-//               <Typography
-//                 variant="body2"
-//                 sx={{
-//                   textAlign: 'center',
-//                   mb: 1,
-//                   color: theme.palette.text.secondary,
-//                   fontSize: '0.85rem',
-//                   fontWeight: 500,
-//                 }}
-//               >
-//                 {testimonial.role}
-//               </Typography>
-
-//               {/* Testimonial Text */}
-//               <Typography
-//                 variant="body1"
-//                 sx={{
-//                   textAlign: 'center',
-//                   fontStyle: 'italic',
-//                   color: theme.palette.text.primary,
-//                   lineHeight: 1.5,
-//                   fontSize: '0.85rem',
-//                   position: 'relative',
-//                   zIndex: 1,
-//                 }}
-//               >
-//                 {testimonial.text}
-//               </Typography>
-//             </Box>
-//           </Grid>
-//         ))}
-//       </Grid>
-//     </Box>
-//   );
-// };
-
-// export default Testimonials;
-
-
-
 import React, { useEffect } from 'react';
-import { Box, Typography, Grid, useTheme } from '@mui/material';
+import { Box, Typography, Grid, useTheme, Avatar } from '@mui/material';
 import StarIcon from '@mui/icons-material/Star';
-import StarBorderIcon from '@mui/icons-material/StarBorder';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import img1 from "../Imag/Testimonials/img1.png";
@@ -311,95 +8,79 @@ import img2 from "../Imag/Testimonials/img2.png";
 import img3 from "../Imag/Testimonials/img3.png";
 import img4 from "../Imag/Testimonials/img4.png";
 
-// Testimonials Data
+// Custom Color Theme
+const customColors = {
+  primary: '#2A5C87',    // Deep Blue
+  secondary: '#17B8A6',  // Teal
+  accent: '#FF6B6B',     // Coral
+  background: '#F8F9FA'   // Light Grey
+};
+
 const testimonialsData = [
   {
     img: img1,
-    name: "Dr. Sarah Johnson",
-    role: "Chief of Cardiology",
-    text: "Revolutionized our patient care system. Reduced diagnosis time by 40% with their advanced medical analytics.",
+    name: "Emily Johnson",
+    text: "Dr. John's innovative cardiac care gave my father a new lease on life. His 24/7 availability and precision in treatment are unmatched.",
     rating: 5,
+    treatment: "Cardiac Surgery",
   },
   {
     img: img2,
-    name: "Dr. Michael Chen",
-    role: "Surgical Director",
-    text: "Their telemedicine platform enabled us to reach 50% more patients in rural areas. Truly life-changing technology.",
-    rating: 4.8,
+    name: "Michael Brown",
+    text: "The best decision was choosing Dr. John for neurology treatment. Cutting-edge techniques resulted in recovery that defied expectations.",
+    rating: 4.9,
+    treatment: "Neurological Care",
+  },
+  {
+    img: img1,
+    name: "Sarah Wilson",
+    text: "Minimally invasive techniques transformed my health journey. Attention to detail and post-op care set new standards in medical excellence.",
+    rating: 5,
+    treatment: "Orthopedic Surgery",
+  },
+  {
+    img: img2,
+    name: "David Miller",
+    text: "From emergency intervention to rehabilitation - world-class care. Advanced diagnostics caught what others missed. Truly life-saving!",
+    rating: 5,
+    treatment: "Internal Medicine",
   },
   {
     img: img3,
-    name: "Emma Williams",
-    role: "Hospital Administrator",
-    text: "Streamlined our entire hospital management system. Efficiency improved by 65% across all departments.",
-    rating: 4.7,
+    name: "Olivia Davis",
+    text: "Dr. John's holistic approach to chronic pain management changed everything. Finally found relief after years of struggle. Miracle worker!",
+    rating: 4.8,
+    treatment: "Pain Management",
   },
   {
     img: img4,
-    name: "Dr. David Martinez",
-    role: "Neurology Department Head",
-    text: "Precision medicine tools helped us achieve 30% better treatment outcomes. Essential for modern healthcare.",
+    name: "James Wilson",
+    text: "Precision diagnosis and compassionate care. Turned a scary health crisis into manageable treatment plan. Forever grateful!",
     rating: 5,
-  },
-  {
-    img: img2,
-    name: "Dr. Lisa Patel",
-    role: "Emergency Medicine Chief",
-    text: "Real-time patient monitoring system reduced ER wait times by 55%. Incredible impact on critical care.",
-    rating: 4.9,
+    treatment: "Oncology Care",
   },
 ];
 
-// Star Rating Component
-const StarRating = ({ rating }) => {
-  const theme = useTheme();
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
-      {[...Array(5)].map((_, index) => (
-        <Box
-          key={index}
-          sx={{
-            transition: 'all 0.3s ease',
-            transform: 'scale(1)',
-            '&:hover': {
-              transform: 'scale(1.2)',
-            },
-          }}
-        >
-          {index < rating ? (
-            <StarIcon
-              sx={{
-                fontSize: '1.6rem',
-                color:
-                  rating >= index + 1
-                    ? theme.palette.warning.main
-                    : theme.palette.divider,
-                transition: 'color 0.3s ease',
-              }}
-            />
-          ) : (
-            <StarBorderIcon
-              sx={{
-                fontSize: '1.6rem',
-                color: theme.palette.divider,
-                transition: 'color 0.3s ease',
-              }}
-            />
-          )}
-        </Box>
-      ))}
-    </Box>
-  );
-};
+const StarRating = ({ rating }) => (
+  <Box sx={{ display: 'flex', gap: 0.5, justifyContent: 'center', mb: 1 }}>
+    {[...Array(5)].map((_, index) => (
+      <StarIcon
+        key={index}
+        sx={{
+          fontSize: '1.8rem',
+          color: index < rating ? customColors.accent : '#E0E0E0',
+          transition: 'all 0.3s ease',
+        }}
+      />
+    ))}
+  </Box>
+);
 
-// Testimonials Component
 const Testimonials = () => {
-  const theme = useTheme();
-
   useEffect(() => {
     AOS.init({
       duration: 1000,
-      once: false,
+      once: true,
       easing: 'ease-in-out',
     });
   }, []);
@@ -408,30 +89,52 @@ const Testimonials = () => {
     <Box
       id="testimonials"
       sx={{
-        padding: { xs: 4, md: 8 },
-        backgroundColor: '#EEEEEE', // Updated background color
+        py: { xs: 8, md: 12 },
+        px: { xs: 3, md: 6 },
+        background: `linear-gradient(135deg, ${customColors.background} 0%, #ffffff 100%)`,
         position: 'relative',
         overflow: 'hidden',
+        '&:before': {
+          content: '""',
+          position: 'absolute',
+          top: -100,
+          right: -100,
+          width: 300,
+          height: 300,
+          background: `radial-gradient(${customColors.primary} 10%, transparent 70%)`,
+          opacity: 0.08,
+        },
       }}
     >
-      {/* Title */}
+      {/* Floating Elements */}
+      <Box sx={{
+        position: 'absolute',
+        top: '20%',
+        left: '5%',
+        width: 100,
+        height: 100,
+        background: `linear-gradient(45deg, ${customColors.secondary}, ${customColors.primary})`,
+        borderRadius: '50%',
+        opacity: 0.1,
+        animation: 'float 6s ease-in-out infinite',
+      }} />
+      
       <Typography
         variant="h2"
         data-aos="fade-up"
         sx={{
           textAlign: 'center',
           mb: 2,
-          fontWeight: 600,
-          color: theme.palette.primary.main, // Updated to primary.main
-          // fontSize: { xs: '2rem', md: '2.5rem' },
+          fontWeight: 800,
+          color: customColors.primary,
+          fontSize: { xs: '2.2rem', md: '2.75rem' },
           letterSpacing: '-0.5px',
-          textShadow: '2px 2px 4px rgba(0,0,0,0.1)',
+          textTransform: 'capitalize',
         }}
       >
-        What Our Great Customers Say About Dr. Priya
+        Transforming Lives Through Excellence
       </Typography>
 
-      {/* Description */}
       <Typography
         variant="body1"
         data-aos="fade-up"
@@ -439,17 +142,18 @@ const Testimonials = () => {
         sx={{
           textAlign: 'center',
           mb: 6,
-          color: theme.palette.text.secondary,
+          color: customColors.primary,
           fontSize: { xs: '1rem', md: '1.1rem' },
-          maxWidth: 600,
+          maxWidth: 800,
           mx: 'auto',
           lineHeight: 1.7,
+          px: 2,
+          opacity: 0.9,
         }}
       >
-        Trusted by leading medical professionals and healthcare institutions worldwide
+        Discover how Dr. John's expertise has created remarkable healthcare outcomes
       </Typography>
 
-      {/* Testimonials Grid */}
       <Grid container spacing={4} justifyContent="center">
         {testimonialsData.map((testimonial, index) => (
           <Grid
@@ -457,143 +161,132 @@ const Testimonials = () => {
             xs={12}
             sm={6}
             md={4}
-            lg={4}
             key={index}
-            data-aos="fade-right"
+            data-aos="zoom-in"
             data-aos-delay={index * 150}
-            sx={{
-              display: 'flex',
-              justifyContent: 'center',
-            }}
+            sx={{ display: 'flex', justifyContent: 'center' }}
           >
-            {/* Testimonial Card */}
             <Box
               sx={{
-                width: 300,
-                height: 250,
-                backgroundColor: 'white',
+                width: 320,
+                minHeight: 320,
+                bgcolor: 'white',
                 borderRadius: 4,
-                padding: 3,
+                p: 3,
                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                transform: 'translateX(0)',
                 position: 'relative',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                boxShadow: theme.shadows[4],
+                boxShadow: `0 15px 30px ${customColors.primary}10`,
                 '&:hover': {
-                  transform: 'translateX(-10px)',
-                  boxShadow: theme.shadows[10],
-                  '& .quoteIcon': {
-                    opacity: 1,
-                    transform: 'translate(0, 0)',
+                  transform: 'translateY(-10px)',
+                  boxShadow: `0 25px 50px ${customColors.primary}20`,
+                  '&:before': {
+                    transform: 'scale(1.5) rotate(45deg)',
                   },
                 },
-                '&::before': {
+                '&:before': {
                   content: '""',
                   position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 4,
-                  background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                  top: '-50%',
+                  left: '-50%',
+                  width: '200%',
+                  height: '200%',
+                  background: `linear-gradient(45deg, 
+                    ${customColors.primary} 0%, 
+                    ${customColors.secondary} 100%)`,
+                  opacity: 0.05,
+                  transition: 'all 0.8s ease',
                 },
               }}
             >
-              {/* Quote Icon */}
-              <Box
-                className="quoteIcon"
-                sx={{
-                  position: 'absolute',
-                  top: 16,
-                  right: 16,
-                  opacity: 0,
-                  transform: 'translate(20px, -20px)',
-                  transition: 'all 0.4s ease',
-                  color: theme.palette.primary.light,
-                  fontSize: '3rem',
-                  lineHeight: 1,
-                }}
-              >
-                ❞
-              </Box>
-
-              {/* Image */}
-              <Box
-                sx={{
-                  width: 80,
-                  height: 80,
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  margin: '0 auto 16px',
-                  border: `3px solid ${theme.palette.primary.light}`,
-                  transition: 'transform 0.3s ease',
-                  '&:hover': {
-                    transform: 'scale(1.1)',
-                  },
-                }}
-              >
-                <img
+              <Box sx={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+                <Avatar
                   src={testimonial.img}
                   alt={testimonial.name}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    filter: 'grayscale(20%)',
+                  sx={{
+                    width: 100,
+                    height: 100,
+                    mx: 'auto',
+                    mb: 2,
+                    border: `3px solid ${customColors.secondary}`,
+                    boxShadow: 3,
+                    transition: 'all 0.3s ease',
+                    '&:hover': {
+                      transform: 'scale(1.1)',
+                    }
                   }}
                 />
+
+                <StarRating rating={testimonial.rating} />
+
+                <Typography
+                  variant="h6"
+                  sx={{
+                    mb: 1,
+                    fontWeight: 700,
+                    color: customColors.primary,
+                    fontSize: '1.2rem',
+                  }}
+                >
+                  {testimonial.name}
+                </Typography>
+
+                <Typography
+                  variant="body2"
+                  sx={{
+                    mb: 2,
+                    color: customColors.secondary,
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.5,
+                  }}
+                >
+                  {testimonial.treatment}
+                </Typography>
+
+                <Typography
+                  variant="body1"
+                  sx={{
+                    fontStyle: 'italic',
+                    color: customColors.primary,
+                    lineHeight: 1.6,
+                    fontSize: '0.95rem',
+                    position: 'relative',
+                    '&:before, &:after': {
+                      content: '""',
+                      position: 'absolute',
+                      width: 30,
+                      height: 30,
+                      background: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23${customColors.secondary.slice(1)}'%3E%3Cpath d='M10 7L8 11H11V17H5V11L7 7H10M18 7L16 11H19V17H13V11L15 7H18Z'/%3E%3C/svg%3E")`,
+                      opacity: 0.2,
+                    },
+                    '&:before': {
+                      top: -15,
+                      left: -10,
+                    },
+                    '&:after': {
+                      bottom: -15,
+                      right: -10,
+                      transform: 'rotate(180deg)',
+                    }
+                  }}
+                >
+                  {testimonial.text}
+                </Typography>
               </Box>
-
-              {/* Star Rating */}
-              <StarRating rating={testimonial.rating} />
-
-              {/* Name */}
-              <Typography
-                variant="h6"
-                sx={{
-                  textAlign: 'center',
-                  mb: 1,
-                  fontWeight: 700,
-                  color: theme.palette.primary.dark,
-                  fontSize: '1.1rem',
-                }}
-              >
-                {testimonial.name}
-              </Typography>
-
-              {/* Role */}
-              {/* <Typography
-                variant="body2"
-                sx={{
-                  textAlign: 'center',
-                  mb: 1,
-                  color: theme.palette.text.secondary,
-                  fontSize: '0.85rem',
-                  fontWeight: 500,
-                }}
-              >
-                {testimonial.role}
-              </Typography> */}
-
-              {/* Testimonial Text */}
-              <Typography
-                variant="body1"
-                sx={{
-                  textAlign: 'center',
-                  fontStyle: 'italic',
-                  color: theme.palette.text.primary,
-                  lineHeight: 1.5,
-                  fontSize: '0.85rem',
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
-                {testimonial.text}
-              </Typography>
             </Box>
           </Grid>
         ))}
       </Grid>
+
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(5deg); }
+        }
+      `}</style>
     </Box>
   );
 };
